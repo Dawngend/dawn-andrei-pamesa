@@ -130,7 +130,7 @@ export default function Projects() {
                         {FIELDS.map((f, fi) => (
                           <motion.div
                             key={f.key}
-                            initial={reduced ? false : { opacity: 0, y: 6 }}
+                            initial={reduced ? false : { opacity: 1, y: 6 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{
                               duration: 0.22,

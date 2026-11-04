@@ -15,8 +15,8 @@ export default function Experience() {
       <motion.span
         className="absolute left-0 top-1 w-px origin-top bg-line-strong"
         style={{ bottom: "0.75rem" }}
-        initial={reduced ? false : { scaleY: 0 }}
-        animate={{ scaleY: inView ? 1 : 0 }}
+        initial={reduced ? false : { scaleY: 0.85 }}
+        animate={{ scaleY: inView ? 1 : 0.85 }}
         transition={{ duration: 0.7, ease: [0.22, 0.61, 0.36, 1] }}
         aria-hidden="true"
       />
@@ -25,7 +25,7 @@ export default function Experience() {
         <motion.li
           key={`${role.org}-${role.title}`}
           className="relative pb-9 last:pb-0"
-          initial={reduced ? false : { opacity: 0, y: 10 }}
+          initial={reduced ? false : { opacity: 1, y: 10 }}
           animate={inView ? { opacity: 1, y: 0 } : undefined}
           transition={{
             duration: 0.28,
@@ -35,7 +35,7 @@ export default function Experience() {
         >
           <motion.span
             className="absolute -left-6 top-1.5 h-2.5 w-2.5 border border-accent bg-bg sm:-left-8"
-            initial={reduced ? false : { scale: 0 }}
+            initial={reduced ? false : { scale: 0.85 }}
             animate={inView ? { scale: 1 } : undefined}
             transition={{ duration: 0.24, delay: 0.24 + i * 0.1 }}
             aria-hidden="true"

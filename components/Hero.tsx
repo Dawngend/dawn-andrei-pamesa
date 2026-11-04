@@ -35,7 +35,7 @@ export default function Hero() {
         {/* Left: identity block ------------------------------------- */}
         <div>
           <motion.div
-            initial={reduced ? false : { opacity: 0, y: 8 }}
+            initial={reduced ? false : { opacity: 1, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
             className="flex flex-wrap items-center gap-x-3 gap-y-2"
@@ -58,7 +58,7 @@ export default function Hero() {
               <motion.span
                 key={line}
                 className="block"
-                initial={reduced ? false : { opacity: 0, y: 14 }}
+                initial={reduced ? false : { opacity: 1, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: 0.34,
@@ -72,7 +72,7 @@ export default function Hero() {
           </h1>
 
           <motion.p
-            initial={reduced ? false : { opacity: 0, y: 10 }}
+            initial={reduced ? false : { opacity: 1, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.34, delay: 0.3 }}
             className="mt-6 max-w-xl border-l-2 border-accent/60 pl-4 text-[0.975rem] leading-relaxed text-muted"
@@ -81,7 +81,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.ul
-            initial={reduced ? false : { opacity: 0, y: 10 }}
+            initial={reduced ? false : { opacity: 1, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.34, delay: 0.35 }}
             className="mt-5 flex flex-wrap items-center gap-2"
@@ -98,7 +98,7 @@ export default function Hero() {
           </motion.ul>
 
           <motion.div
-            initial={reduced ? false : { opacity: 0, y: 10 }}
+            initial={reduced ? false : { opacity: 1, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.34, delay: 0.4 }}
             className="mt-8 flex flex-wrap items-center gap-3"
@@ -129,8 +129,8 @@ export default function Hero() {
           </motion.div>
 
           <motion.ul
-            initial={reduced ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={reduced ? false : { opacity: 1, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.5 }}
             className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2"
           >
@@ -158,7 +158,7 @@ export default function Hero() {
 
         {/* Right: embedding-space plate ------------------------------ */}
         <motion.figure
-          initial={reduced ? false : { opacity: 0, y: 16 }}
+          initial={reduced ? false : { opacity: 1, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.24 }}
           className="tick-host relative border border-line bg-surface/85 p-4 backdrop-blur-[2px] sm:p-5"
