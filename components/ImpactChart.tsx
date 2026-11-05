@@ -79,8 +79,9 @@ function Track({
         y="0"
         height="12"
         fill={`url(#${patternId})`}
-        initial={reduced ? { width: pct } : { width: 0 }}
-        animate={active ? { width: pct } : { width: 0 }}
+        style={{ transformOrigin: "left" }}
+        initial={reduced ? { width: pct } : { width: pct, scaleX: 0.85 }}
+        animate={active ? { width: pct, scaleX: 1 } : { width: pct, scaleX: 0.85 }}
         transition={{
           duration: reduced ? 0 : 0.85,
           delay: reduced ? 0 : 0.12 + index * 0.1,
@@ -95,8 +96,8 @@ function Track({
         stroke="var(--accent)"
         strokeWidth="2"
         vectorEffect="non-scaling-stroke"
-        initial={reduced ? { x1: pct, x2: pct } : { x1: 0, x2: 0 }}
-        animate={active ? { x1: pct, x2: pct } : { x1: 0, x2: 0 }}
+        initial={reduced ? { x1: pct, x2: pct } : { x1: pct * 0.85, x2: pct * 0.85 }}
+        animate={active ? { x1: pct, x2: pct } : { x1: pct * 0.85, x2: pct * 0.85 }}
         transition={{
           duration: reduced ? 0 : 0.85,
           delay: reduced ? 0 : 0.12 + index * 0.1,
@@ -217,9 +218,11 @@ export default function ImpactChart() {
                         fill={
                           i === 0 ? "var(--line-strong)" : "var(--accent)"
                         }
-                        initial={{ width: 0 }}
+                        style={{ transformOrigin: "left" }}
+                        initial={{ width: (row.v / 2.5) * 100, scaleX: 0.85 }}
                         animate={{
-                          width: inView ? (row.v / 2.5) * 100 : 0,
+                          width: (row.v / 2.5) * 100,
+                          scaleX: inView ? 1 : 0.85,
                         }}
                         transition={{
                           duration: 0.8,

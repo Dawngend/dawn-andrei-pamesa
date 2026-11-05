@@ -217,7 +217,7 @@ export default function EmbeddingField() {
           return (
             <motion.g
               key={key}
-              initial={reduced ? false : { opacity: 0, scale: 0.4 }}
+              initial={reduced ? false : { opacity: 1, scale: 0.85 }}
               animate={
                 inView
                   ? reduced
@@ -228,7 +228,7 @@ export default function EmbeddingField() {
                         x: [0, d.dx, 0],
                         y: [0, d.dy, 0],
                       }
-                  : { opacity: 0, scale: 0.4 }
+                  : { opacity: 1, scale: 0.85 }
               }
               transition={
                 reduced
@@ -274,7 +274,7 @@ export default function EmbeddingField() {
                   fill="none"
                   stroke="var(--accent)"
                   strokeWidth="0.7"
-                  initial={{ opacity: 0, scale: 0.6 }}
+                  initial={reduced ? false : { opacity: 0.55, scale: 0.85 }}
                   animate={{ opacity: 0.55, scale: 1 }}
                   transition={{ duration: 0.28 }}
                 />
@@ -284,85 +284,83 @@ export default function EmbeddingField() {
         })}
 
         {/* Query vector + retrieval fan ------------------------------- */}
-        {inView ? (
-          <g>
-            <motion.circle
-              animate={{ cx: query.x, cy: query.y }}
-              transition={{ type: "spring", stiffness: 90, damping: 18 }}
-              r="44"
-              fill="url(#ef-glow)"
-              initial={{ cx: query.x, cy: query.y }}
-            />
+        <g>
+          <motion.circle
+            animate={{ cx: query.x, cy: query.y }}
+            transition={{ type: "spring", stiffness: 90, damping: 18 }}
+            r="44"
+            fill="url(#ef-glow)"
+            initial={{ cx: query.x, cy: query.y }}
+          />
 
-            <AnimatePresence mode="wait">
-              <motion.g key={target}>
-                {neighbours.map((n, i) => (
-                  <motion.line
-                    key={`${n.p.ci}-${n.p.i}`}
-                    x1={query.x}
-                    y1={query.y}
-                    x2={n.p.x}
-                    y2={n.p.y}
-                    stroke="var(--accent)"
-                    strokeWidth="0.8"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 0.7 }}
-                    exit={{ opacity: 0 }}
-                    transition={{
-                      duration: 0.4,
-                      delay: 0.18 + i * 0.05,
-                      ease: "easeOut",
-                    }}
-                  />
-                ))}
-                <motion.circle
-                  cx={query.x}
-                  cy={query.y}
-                  r={radius}
-                  fill="none"
+          <AnimatePresence mode="wait">
+            <motion.g key={target}>
+              {neighbours.map((n, i) => (
+                <motion.line
+                  key={`${n.p.ci}-${n.p.i}`}
+                  x1={query.x}
+                  y1={query.y}
+                  x2={n.p.x}
+                  y2={n.p.y}
                   stroke="var(--accent)"
-                  strokeWidth="0.7"
-                  strokeDasharray="2 3"
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  animate={{ opacity: 0.6, scale: 1 }}
+                  strokeWidth="0.8"
+                  initial={reduced ? false : { opacity: 0.7, scale: 0.92 }}
+                  animate={{ opacity: 0.7, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45, ease: "easeOut" }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.18 + i * 0.05,
+                    ease: "easeOut",
+                  }}
                 />
-              </motion.g>
-            </AnimatePresence>
-
-            {/* The query marker itself — a drafting crosshair. */}
-            <motion.g
-              animate={{ x: query.x, y: query.y }}
-              initial={{ x: query.x, y: query.y }}
-              transition={{ type: "spring", stiffness: 90, damping: 18 }}
-            >
-              <path
-                d="M-7 0H7M0 -7V7"
+              ))}
+              <motion.circle
+                cx={query.x}
+                cy={query.y}
+                r={radius}
+                fill="none"
                 stroke="var(--accent)"
-                strokeWidth="1"
-                opacity="0.9"
+                strokeWidth="0.7"
+                strokeDasharray="2 3"
+                initial={reduced ? false : { opacity: 0.6, scale: 0.85 }}
+                animate={{ opacity: 0.6, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.45, ease: "easeOut" }}
               />
-              <rect
-                x="-3.2"
-                y="-3.2"
-                width="6.4"
-                height="6.4"
-                fill="var(--accent)"
-              />
-              <text
-                x="10"
-                y="-6"
-                fontFamily="var(--font-mono-stack)"
-                fontSize="7.5"
-                letterSpacing="0.8"
-                fill="var(--accent)"
-              >
-                query
-              </text>
             </motion.g>
-          </g>
-        ) : null}
+          </AnimatePresence>
+
+          {/* The query marker itself — a drafting crosshair. */}
+          <motion.g
+            animate={{ x: query.x, y: query.y }}
+            initial={{ x: query.x, y: query.y }}
+            transition={{ type: "spring", stiffness: 90, damping: 18 }}
+          >
+            <path
+              d="M-7 0H7M0 -7V7"
+              stroke="var(--accent)"
+              strokeWidth="1"
+              opacity="0.9"
+            />
+            <rect
+              x="-3.2"
+              y="-3.2"
+              width="6.4"
+              height="6.4"
+              fill="var(--accent)"
+            />
+            <text
+              x="10"
+              y="-6"
+              fontFamily="var(--font-mono-stack)"
+              fontSize="7.5"
+              letterSpacing="0.8"
+              fill="var(--accent)"
+            >
+              query
+            </text>
+          </motion.g>
+        </g>
       </svg>
 
       {/* Scope selector ---------------------------------------------- */}
