@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 type Mode = "light" | "dark";
 
@@ -18,22 +18,23 @@ function currentMode(): Mode {
   return systemMode();
 }
 
+function subscribe(onChange: () => void) {
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  mq.addEventListener("change", onChange);
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => {
+    mq.removeEventListener("change", onChange);
+    observer.disconnect();
+  };
+}
+
 export default function ThemeToggle() {
-  // Undefined until mounted so SSR markup never disagrees with the client.
-  const [mode, setMode] = useState<Mode | null>(null);
-
-  useEffect(() => {
-    setMode(currentMode());
-
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => {
-      if (!document.documentElement.getAttribute("data-theme")) {
-        setMode(systemMode());
-      }
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+  // Null on the server so SSR markup never disagrees with the client.
+  const mode = useSyncExternalStore(subscribe, currentMode, () => null);
 
   const toggle = useCallback(() => {
     const next: Mode = currentMode() === "dark" ? "light" : "dark";
@@ -43,7 +44,6 @@ export default function ThemeToggle() {
     } catch {
       /* private mode — the in-session choice still applies */
     }
-    setMode(next);
   }, []);
 
   const isDark = mode === "dark";
