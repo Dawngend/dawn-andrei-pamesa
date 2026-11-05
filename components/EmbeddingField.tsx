@@ -166,10 +166,10 @@ export default function EmbeddingField() {
           fontSize="7.5"
           letterSpacing="1.1"
         >
-          <text x="320" y="276">
+          <text className="ef-label" x="344" y="274" textAnchor="end">
             DIM 1
           </text>
-          <text x="6" y="14" writingMode="tb" transform="rotate(-90 10 20)">
+          <text className="ef-label" x="18" y="148" textAnchor="middle" transform="rotate(-90 18 148)">
             DIM 2
           </text>
         </g>
@@ -193,8 +193,9 @@ export default function EmbeddingField() {
                 transition={{ duration: 0.3 }}
               />
               <text
+                className="ef-label"
                 x={c.cx}
-                y={c.cy - c.ry - 18}
+                y={c.cy - c.ry - 16}
                 textAnchor="middle"
                 fontFamily="var(--font-mono-stack)"
                 fontSize="8"
@@ -350,8 +351,10 @@ export default function EmbeddingField() {
               fill="var(--accent)"
             />
             <text
-              x="10"
-              y="-6"
+              className="ef-label"
+              x="-8"
+              y="-8"
+              textAnchor="end"
               fontFamily="var(--font-mono-stack)"
               fontSize="7.5"
               letterSpacing="0.8"
@@ -364,7 +367,7 @@ export default function EmbeddingField() {
       </svg>
 
       {/* Scope selector ---------------------------------------------- */}
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex min-w-0 flex-wrap items-center gap-2">
         <span className="label mr-1">Scope</span>
         {CLUSTERS.map((c, ci) => {
           const isActive = ci === target;
@@ -372,7 +375,9 @@ export default function EmbeddingField() {
             <button
               key={c.id}
               type="button"
-              onMouseEnter={() => setPinned(ci)}
+              onMouseEnter={() => {
+                if (window.matchMedia("(hover: hover)").matches) setPinned(ci);
+              }}
               onMouseLeave={() => setPinned(null)}
               onFocus={() => setPinned(ci)}
               onBlur={() => setPinned(null)}
@@ -381,7 +386,7 @@ export default function EmbeddingField() {
                 setPinned(null);
               }}
               aria-pressed={isActive}
-              className={`border px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`min-h-11 border px-3 py-2 font-mono text-[0.8125rem] uppercase tracking-[0.08em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 isActive
                   ? "border-accent bg-accent-soft text-accent"
                   : "border-line text-faint hover:border-line-strong hover:text-ink"
@@ -391,7 +396,7 @@ export default function EmbeddingField() {
             </button>
           );
         })}
-        <span className="ml-auto font-mono text-[0.6875rem] text-faint">
+        <span className="w-full font-mono text-[0.8125rem] text-faint sm:ml-auto sm:w-auto">
           k={K} · {POINTS.filter((p) => p.ci === target).length} vectors in scope
         </span>
       </div>

@@ -17,7 +17,7 @@ export default function Credentials() {
             {education.expected}
           </span>
           <span className="h-3 w-px bg-line" aria-hidden="true" />
-          <span className="border border-accent bg-accent-soft px-2 py-0.5 font-mono text-[0.6875rem] text-accent">
+          <span className="border border-accent bg-accent-soft px-2 py-0.5 font-mono text-[0.8125rem] text-accent">
             {education.note}
           </span>
         </div>

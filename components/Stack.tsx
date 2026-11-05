@@ -13,7 +13,7 @@ export default function Stack() {
         >
           <Ticks />
           <div className="flex items-baseline gap-3">
-            <span className="font-mono text-[0.6875rem] tabular-nums text-accent">
+            <span className="font-mono text-[0.8125rem] tabular-nums text-accent">
               {String(i + 1).padStart(2, "0")}
             </span>
             <h3 className="font-mono text-[0.9375rem] font-semibold tracking-tight text-ink">
@@ -24,7 +24,7 @@ export default function Stack() {
             {group.items.map((item) => (
               <li
                 key={item}
-                className="border border-line bg-bg px-2.5 py-1 font-mono text-[0.75rem] leading-tight text-muted transition-colors hover:border-accent hover:text-accent"
+                className="border border-line bg-bg px-2.5 py-1 font-mono text-[0.8125rem] leading-tight text-muted transition-colors hover:border-accent hover:text-accent"
               >
                 {item}
               </li>

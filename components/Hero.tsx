@@ -42,7 +42,7 @@ export default function Hero() {
           >
             <span className="label">{profile.location}</span>
             <span className="h-3 w-px bg-line" aria-hidden="true" />
-            <span className="inline-flex items-center gap-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-accent">
               <span className="relative flex h-1.5 w-1.5">
                 {!reduced && (
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
@@ -90,7 +90,7 @@ export default function Hero() {
             {credentials.map((c) => (
               <li
                 key={c}
-                className="border border-line-strong px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-muted"
+                className="border border-line-strong px-2.5 py-1 font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-muted"
               >
                 {c}
               </li>
@@ -105,7 +105,7 @@ export default function Hero() {
           >
             <a
               href="#work"
-              className="group relative inline-flex items-center gap-2 bg-accent px-5 py-2.5 font-mono text-[0.8125rem] tracking-tight text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="group relative inline-flex min-h-11 items-center gap-2 bg-accent px-5 py-2.5 font-mono text-[0.8125rem] tracking-tight text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Selected work
               <svg
@@ -121,7 +121,7 @@ export default function Hero() {
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="tick-host relative inline-flex items-center gap-2 border border-line-strong px-5 py-2.5 font-mono text-[0.8125rem] tracking-tight text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="tick-host relative inline-flex min-h-11 max-w-full items-center gap-2 border border-line-strong px-5 py-2.5 font-mono text-[0.8125rem] tracking-tight text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <Ticks />
               {profile.email}
@@ -142,7 +142,7 @@ export default function Hero() {
                     href={l.href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="group inline-flex items-baseline gap-2 font-mono text-[0.75rem] text-faint transition-colors hover:text-accent"
+                    className="group inline-flex min-h-11 items-center gap-2 font-mono text-[0.8125rem] text-faint transition-colors hover:text-accent"
                   >
                     <span className="uppercase tracking-[0.12em]">
                       {l.label}
@@ -166,7 +166,7 @@ export default function Hero() {
           <Ticks />
           <figcaption className="mb-3 flex items-baseline justify-between gap-3">
             <span className="label">Fig. 01 — embedding space</span>
-            <span className="font-mono text-[0.6875rem] text-faint">
+            <span className="font-mono text-[0.8125rem] text-faint">
               subject-scoped retrieval
             </span>
           </figcaption>

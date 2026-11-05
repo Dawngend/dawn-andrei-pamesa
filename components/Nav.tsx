@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { sections } from "@/lib/content";
 import ThemeToggle from "./ThemeToggle";
@@ -8,6 +8,7 @@ import ThemeToggle from "./ThemeToggle";
 export default function Nav() {
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
+  const menuRef = useRef<HTMLDetailsElement>(null);
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
@@ -61,19 +62,21 @@ export default function Nav() {
       >
         <a
           href="#top"
-          className="group flex shrink-0 items-center gap-2.5 font-mono text-[0.8125rem] tracking-tight text-ink"
+          className="group flex h-11 min-w-11 shrink-0 items-center gap-2.5 font-mono text-[0.8125rem] tracking-tight text-ink"
         >
-          <span className="relative grid h-7 w-7 place-items-center bg-accent text-[0.8125rem] font-bold text-accent-ink">
-            D
-            <span className="tick tick-tl !border-accent-ink/60" />
-            <span className="tick tick-br !border-accent-ink/60" />
+          <span className="relative grid h-11 w-11 place-items-center">
+            <span className="relative grid h-8 w-8 place-items-center bg-accent text-[0.8125rem] font-bold text-accent-ink">
+              D
+              <span className="tick tick-tl !border-accent-ink/60" />
+              <span className="tick tick-br !border-accent-ink/60" />
+            </span>
           </span>
           <span className="hidden font-semibold sm:inline">
             Dawn Andrei Pamesa
           </span>
         </a>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <ul className="hidden items-center gap-0.5 md:flex">
             {sections.map((s) => {
               const isActive = active === s.id;
@@ -106,12 +109,35 @@ export default function Nav() {
             })}
           </ul>
 
-          <a
-            href="#contact"
-            className="border border-line px-3 py-1.5 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink transition-colors hover:border-accent hover:text-accent md:hidden"
-          >
-            Contact
-          </a>
+          <details ref={menuRef} className="group md:hidden">
+            <summary className="flex h-11 cursor-pointer list-none items-center border border-line px-3 font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">Menu</span>
+              <span className="hidden group-open:inline">Close</span>
+            </summary>
+            <div className="absolute inset-x-0 top-full border-y border-line bg-bg px-5 py-2">
+              <ul>
+                {sections.map((s) => {
+                  const isActive = active === s.id;
+                  return (
+                    <li key={s.id}>
+                      <a
+                        href={`#${s.id}`}
+                        aria-current={isActive ? "true" : undefined}
+                        onClick={() => {
+                          if (menuRef.current) menuRef.current.open = false;
+                        }}
+                        className={`flex min-h-11 items-center font-mono text-[0.875rem] uppercase tracking-[0.08em] ${
+                          isActive ? "text-accent" : "text-ink"
+                        }`}
+                      >
+                        {s.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </details>
 
           <ThemeToggle />
         </div>

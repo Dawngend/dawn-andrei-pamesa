@@ -59,7 +59,7 @@ export default function ThemeToggle() {
       }
       aria-pressed={mode === null ? undefined : isDark}
       title="Toggle theme"
-      className="group relative flex h-8 w-8 items-center justify-center border border-line text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="group relative flex h-11 w-11 items-center justify-center border border-line text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:h-8 md:w-8"
     >
       <span className="tick tick-tl scale-75 opacity-0 transition-opacity group-hover:opacity-100" />
       <span className="tick tick-br scale-75 opacity-0 transition-opacity group-hover:opacity-100" />
