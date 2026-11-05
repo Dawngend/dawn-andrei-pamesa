@@ -75,6 +75,7 @@ export type Project = {
   impact: string;
   tags: string[];
   diagram?: "rag-pipeline";
+  caseStudy?: string;
 };
 
 export const projects: Project[] = [
@@ -119,6 +120,7 @@ export const projects: Project[] = [
     impact:
       "Turns a disposable feed into a longitudinal market dataset, with explainable skill-gap reporting instead of an opaque relevance score. Runs unattended daily; 160 automated tests.",
     tags: ["Python", "SQLite", "ETL", "Sentence-Transformers", "Task Scheduler"],
+    caseStudy: "/work/job-market-pipeline",
   },
   {
     id: "andy-trader",
@@ -326,3 +328,67 @@ export const sections = [
 
 export const footerCta =
   "Building something that needs real infrastructure, not just a demo?";
+
+/** Figures quoted on the case-study page come from the CSV export of the
+ *  append-only store: 10,205 rows first seen Aug 15 – Nov 4 2026. */
+export const jobMarketCaseStudy = {
+  index: "03",
+  title: "Job Market Pipeline",
+  context: "Personal Data Infrastructure",
+  summary:
+    "Job boards publish a live snapshot and nothing else: when a listing expires, its signal goes with it. This pipeline runs unattended daily and keeps every posting it has ever seen. These are the numbers the store actually holds.",
+  dataset: [
+    { value: "10,205", caption: "rows first seen, Aug 15 — Nov 4 2026" },
+    { value: "6", caption: "source labels in the CSV export" },
+    { value: "5", caption: "sources the current fetcher covers" },
+    { value: "283", caption: "rows passing the eligibility filter" },
+  ],
+  methodLead:
+    "A scheduled run fetches each source independently, so a failing feed costs one source instead of the whole run. Postings are hashed, deduplicated, and appended: nothing is updated in place and nothing is deleted.",
+  method: [
+    {
+      label: "Fetch",
+      detail: "Five public job APIs and RSS feeds in the current source configuration",
+    },
+    {
+      label: "Isolate",
+      detail: "Per-source failure isolation: a dead feed skips, the run continues",
+    },
+    { label: "Hash", detail: "SHA-256 content hash per posting" },
+    {
+      label: "Append",
+      detail: "Append-only SQLite store keeps every posting ever seen",
+    },
+    {
+      label: "Report",
+      detail:
+        "Skills vocabulary plus sentence-transformer embeddings name the skills matched and missing",
+    },
+  ],
+  findingsLead:
+    "Three things the accumulated store makes visible that a live snapshot cannot.",
+  funnel: [
+    { label: "Rows first seen", rows: 10205, pct: 100 },
+    { label: "Rows carrying salary data", rows: 1073, pct: 10.5 },
+    { label: "Rows passing the eligibility filter", rows: 283, pct: 2.8 },
+  ],
+  findings: [
+    {
+      stat: "57.3%",
+      title: "One feed is most of the market",
+      body: "RemoteOK contributes 5,846 of the 10,205 rows first seen (57.3%). The longitudinal dataset inherits that concentration: what RemoteOK lists heavily shapes what the market looks like in the store.",
+    },
+    {
+      stat: "2.8%",
+      title: "The usable market is tiny",
+      body: "Only 283 rows (2.8%) pass the eligibility filter. Ten thousand postings read as abundance on a live board; the subset that matches the target criteria is a few hundred.",
+    },
+    {
+      stat: "10.5%",
+      title: "Pay is usually unstated",
+      body: "1,073 rows (10.5%) carry any salary information. Nine in ten postings cannot be compared on pay at all, so salary-bearing rows are tracked as their own slice of the funnel.",
+    },
+  ],
+  openQuestion:
+    "The CSV export carries six source labels, but the current fetcher configuration covers five sources. The extra label, JobSpy, accounts for 388 rows. How those rows entered the store is not established here: the export records what was observed, and the provenance of that sixth label stays an open question rather than a claimed answer.",
+} as const;
