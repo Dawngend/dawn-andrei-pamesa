@@ -70,7 +70,7 @@ function Node({ label, detail }: { label: string; detail: string }) {
         {label}
       </span>
       {detail ? (
-        <span className="mt-0.5 font-mono text-[0.625rem] leading-tight text-faint">
+        <span className="mt-0.5 font-mono text-[0.75rem] leading-tight text-faint">
           {detail}
         </span>
       ) : null}

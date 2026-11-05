@@ -27,7 +27,7 @@ export default function Section({
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <div className="flex items-baseline gap-4">
-            <span className="font-mono text-[0.6875rem] tabular-nums text-accent">
+            <span className="font-mono text-[0.8125rem] tabular-nums text-accent">
               {index}
             </span>
             <h2 className="font-mono text-[1.375rem] font-semibold tracking-tight text-ink sm:text-[1.625rem]">

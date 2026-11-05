@@ -57,7 +57,7 @@ export default function Projects() {
                   className="group flex w-full items-start gap-4 px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent sm:px-6 sm:py-5"
                 >
                   <span
-                    className={`mt-0.5 shrink-0 border px-1.5 py-0.5 font-mono text-[0.6875rem] tabular-nums transition-colors ${
+                    className={`mt-0.5 shrink-0 border px-1.5 py-0.5 font-mono text-[0.8125rem] tabular-nums transition-colors ${
                       isOpen
                         ? "border-accent bg-accent text-accent-ink"
                         : "border-line text-faint group-hover:border-accent group-hover:text-accent"
@@ -84,7 +84,7 @@ export default function Projects() {
                       {p.tags.map((t) => (
                         <span
                           key={t}
-                          className="border border-line px-2 py-0.5 font-mono text-[0.6875rem] text-faint"
+                          className="border border-line px-2 py-0.5 font-mono text-[0.8125rem] text-faint"
                         >
                           {t}
                         </span>
@@ -156,17 +156,17 @@ export default function Projects() {
                         </div>
                       ) : null}
 
-                      <div className="mt-5 flex items-center justify-between gap-4 border-t border-line pt-4">
-                        <span className="font-mono text-[0.6875rem] text-faint">
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line pt-4">
+                        <span className="min-w-0 font-mono text-[0.8125rem] text-faint">
                           {p.name} · {p.context}
                         </span>
-                        <div className="flex items-center gap-5">
+                        <div className="flex flex-wrap items-center gap-x-2">
                           {p.videoHref ? (
                             <a
                               href={p.videoHref}
                               target="_blank"
                               rel="noreferrer noopener"
-                              className="inline-flex items-center gap-1.5 font-mono text-[0.75rem] text-accent transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-[0.8125rem] text-accent transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                             >
                               Watch video
                               <ExternalIcon />
@@ -177,7 +177,7 @@ export default function Projects() {
                               href={p.href}
                               target="_blank"
                               rel="noreferrer noopener"
-                              className="inline-flex items-center gap-1.5 font-mono text-[0.75rem] text-accent transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-[0.8125rem] text-accent transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                             >
                               {p.linkLabel}
                               <ExternalIcon />

@@ -205,10 +205,19 @@ body {
 
 .label {
   font-family: var(--font-mono-stack);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-faint);
+}
+
+/* SVG presentation sizes are user units and shrink with the plate.
+   On a phone they land near 8px, so pin a readable CSS size instead. */
+@media (max-width: 639px) {
+  .ef-label {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
 }
 
 .rule-dashed {

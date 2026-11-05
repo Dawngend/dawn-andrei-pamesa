@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <div className="flex items-baseline gap-4">
-            <span className="font-mono text-[0.6875rem] tabular-nums text-accent">
+            <span className="font-mono text-[0.8125rem] tabular-nums text-accent">
               06
             </span>
             <h2 className="font-mono text-[1.375rem] font-semibold tracking-tight text-ink sm:text-[1.625rem]">
@@ -31,7 +31,7 @@ export default function Footer() {
         <Reveal delay={0.12}>
           <a
             href={`mailto:${profile.email}`}
-            className="tick-host relative mt-7 inline-flex items-center gap-2 bg-accent px-6 py-3 font-mono text-[0.875rem] text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="tick-host relative mt-7 inline-flex min-h-11 max-w-full items-center gap-2 bg-accent px-6 py-3 font-mono text-[0.875rem] text-accent-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {profile.email}
             <svg
@@ -76,7 +76,7 @@ export default function Footer() {
           <p className="font-mono text-[0.75rem] text-faint">
             {profile.name} · {profile.location}
           </p>
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-faint">
+          <p className="font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-faint">
             {profile.availability}
           </p>
         </div>

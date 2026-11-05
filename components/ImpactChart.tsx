@@ -117,7 +117,7 @@ export default function ImpactChart() {
       {/* Percent-scale metrics ------------------------------------- */}
       <div className="flex items-baseline justify-between gap-4">
         <span className="label">Fig. 02 — reported per project</span>
-        <span className="font-mono text-[0.6875rem] text-faint">
+        <span className="font-mono text-[0.8125rem] text-faint">
           scale: 0–100%
         </span>
       </div>
@@ -132,7 +132,7 @@ export default function ImpactChart() {
               <p className="truncate font-mono text-[0.8125rem] text-ink">
                 {bar.project}
               </p>
-              <p className="mt-0.5 text-[0.75rem] leading-tight text-faint">
+              <p className="mt-0.5 text-[0.8125rem] leading-tight text-faint">
                 {bar.metric}
               </p>
             </div>
@@ -156,7 +156,7 @@ export default function ImpactChart() {
       {/* Shared axis ------------------------------------------------ */}
       <div className="mt-3 sm:grid sm:grid-cols-[minmax(9.5rem,14rem)_1fr_4.25rem] sm:gap-x-4">
         <span className="hidden sm:block" />
-        <div className="flex justify-between font-mono text-[0.6875rem] text-faint">
+        <div className="flex justify-between font-mono text-[0.8125rem] text-faint">
           {[0, 25, 50, 75, 100].map((t) => (
             <span key={t}>{t}</span>
           ))}
@@ -168,7 +168,7 @@ export default function ImpactChart() {
       <div className="mt-8 border-t border-line pt-6">
         <div className="flex items-baseline justify-between gap-4">
           <span className="label">Fig. 03 — separate scale</span>
-          <span className="font-mono text-[0.6875rem] text-faint">
+          <span className="font-mono text-[0.8125rem] text-faint">
             multiplier, not a percentage
           </span>
         </div>
@@ -191,7 +191,7 @@ export default function ImpactChart() {
                   key={row.name}
                   className="grid grid-cols-[5.5rem_1fr_2.75rem] items-center gap-3"
                 >
-                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-faint">
+                  <span className="font-mono text-[0.8125rem] uppercase tracking-[0.1em] text-faint">
                     {row.name}
                   </span>
                   <div className="h-4">
