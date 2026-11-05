@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { projects } from "@/lib/content";
 import RagPipeline from "./RagPipeline";
@@ -161,6 +162,24 @@ export default function Projects() {
                           {p.name} · {p.context}
                         </span>
                         <div className="flex flex-wrap items-center gap-x-2">
+                          {p.caseStudy ? (
+                            <Link
+                              href={p.caseStudy}
+                              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-[0.8125rem] text-accent transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            >
+                              Case study
+                              <svg
+                                viewBox="0 0 16 16"
+                                className="h-3.5 w-3.5"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                aria-hidden="true"
+                              >
+                                <path d="M3 8h10M9 4l4 4-4 4" />
+                              </svg>
+                            </Link>
+                          ) : null}
                           {p.videoHref ? (
                             <a
                               href={p.videoHref}
