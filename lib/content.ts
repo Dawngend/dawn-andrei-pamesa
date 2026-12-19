@@ -350,6 +350,12 @@ export const certifications: Certification[] = [
     href: "https://www.credly.com/badges/4f07580a-87d9-4846-a15d-fe5a8b4f756e",
   },
   {
+    name: "Cisco DevNet Associate Course",
+    issuer: "Cisco Networking Academy",
+    when: "Dec 2026",
+    href: "https://www.credly.com/badges/94c6e38c-5df4-458e-9d04-21108508c66c",
+  },
+  {
     name: "IT Specialist — Python",
     issuer: "Certiport",
     when: "Valid to Jul 2031",
