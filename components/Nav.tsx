@@ -2,13 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { sections } from "@/lib/content";
+import { resumeHref, sections } from "@/lib/content";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Nav() {
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDetailsElement>(null);
+
+  function closeMenu() {
+    if (menuRef.current) menuRef.current.open = false;
+  }
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
@@ -107,6 +111,16 @@ export default function Nav() {
                 </li>
               );
             })}
+            <li>
+              <a
+                href={resumeHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="flex min-h-11 items-center px-3 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-faint transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Resume
+              </a>
+            </li>
           </ul>
 
           <details ref={menuRef} className="group md:hidden">
@@ -123,9 +137,7 @@ export default function Nav() {
                       <a
                         href={`#${s.id}`}
                         aria-current={isActive ? "true" : undefined}
-                        onClick={() => {
-                          if (menuRef.current) menuRef.current.open = false;
-                        }}
+                        onClick={closeMenu}
                         className={`flex min-h-11 items-center font-mono text-[0.875rem] uppercase tracking-[0.08em] ${
                           isActive ? "text-accent" : "text-ink"
                         }`}
@@ -135,6 +147,17 @@ export default function Nav() {
                     </li>
                   );
                 })}
+                <li>
+                  <a
+                    href={resumeHref}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    onClick={closeMenu}
+                    className="flex min-h-11 items-center font-mono text-[0.875rem] uppercase tracking-[0.08em] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    Resume
+                  </a>
+                </li>
               </ul>
             </div>
           </details>

@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
+import { profile } from "@/lib/content";
 import "./globals.css";
 
-const title = "Dawn Andrei Pamesa";
-const description =
-  "AI/ML engineer, data scientist, and backend systems architect. Portfolio and selected work.";
+const title = `${profile.name} | ${profile.title}`;
+const description = profile.description;
 
 export const metadata: Metadata = {
   title,
   description,
-  applicationName: title,
-  authors: [{ name: title }],
+  applicationName: profile.name,
+  authors: [{ name: profile.name }],
   keywords: [
     "AI engineer",
     "machine learning engineer",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: "website",
     title,
     description,
-    siteName: title,
+    siteName: profile.name,
     locale: "en_US",
   },
   twitter: {

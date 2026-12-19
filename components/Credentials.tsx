@@ -36,7 +36,16 @@ export default function Credentials() {
               className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5 first:pt-0 last:pb-0"
             >
               <span className="font-mono text-[0.875rem] text-ink">
-                {c.name}
+                {c.href ? (
+                  <a
+                    href={c.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {c.name}
+                  </a>
+                ) : c.name}
               </span>
               <span className="flex items-baseline gap-2 font-mono text-[0.75rem] text-faint">
                 <span>{c.issuer}</span>

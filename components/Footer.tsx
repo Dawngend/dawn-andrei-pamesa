@@ -1,6 +1,9 @@
-import { contactLinks, footerCta, profile } from "@/lib/content";
+import { contactLinks, footerCta, profile, resumeHref } from "@/lib/content";
 import Reveal from "./Reveal";
 import { Ticks } from "./Frame";
+
+const footerLink =
+  "tick-host group relative block h-full px-5 py-4 transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent";
 
 export default function Footer() {
   return (
@@ -59,7 +62,7 @@ export default function Footer() {
                       ? undefined
                       : "noreferrer noopener"
                   }
-                  className="tick-host group relative block px-5 py-4 transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+                  className={footerLink}
                 >
                   <Ticks />
                   <span className="label block">{l.label}</span>
@@ -69,6 +72,13 @@ export default function Footer() {
                 </a>
               </li>
             ))}
+            <li className="bg-surface">
+              <a href={resumeHref} target="_blank" rel="noreferrer noopener" className={footerLink}>
+                <Ticks />
+                <span className="label block">Resume</span>
+                <span className="mt-1.5 block font-mono text-[0.8125rem] text-ink group-hover:text-accent">View PDF</span>
+              </a>
+            </li>
           </ul>
         </Reveal>
 

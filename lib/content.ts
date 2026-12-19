@@ -1,11 +1,14 @@
 export const profile = {
   name: "Dawn Andrei Pamesa",
-  title: "AI/ML engineer, data scientist, and backend systems architect",
+  title: "AI/ML Engineer | Data Scientist | Backend Systems Architect",
+  description: "Dawn builds and tests AI products at Snowtee and leads backend engineering at Dzuka Agri. Explore her machine learning work and backend systems.",
   location: "Quezon City, PH",
   availability: "Open to remote / international",
-  bio: "I work the whole path from raw data to running system: ML pipelines that clean, transform, and analyze datasets into executive BI dashboards, GPU-optimized inference, RAG architectures with real vector isolation, and the async backends that keep them online. Certified DataCamp Data Scientist, reading Computer Science (Data Science). Former FlyRank AI machine learning intern (Jul–Sep 2026), currently co-founder of Dzuka Agri.",
+  bio: "I work the whole path from raw data to running systems: ML pipelines, GPU-optimized inference, RAG with subject-scoped retrieval, and the async backends that keep them online. I’m a certified DataCamp Data Scientist reading Computer Science (Data Science). I was a machine learning intern at FlyRank AI from July to September 2026. Since December 2026, I’ve worked full-time, remotely, as an AI and Business Innovation Management Trainee at Snowtee. I’m also a co-founder of Dzuka Agri.",
   email: "andreipamesa20@gmail.com",
 } as const;
+
+export const resumeHref = "/Dawn_Andrei_Pamesa_Resume.pdf";
 
 export type ContactLink = {
   label: string;
@@ -23,9 +26,8 @@ export const contactLinks: ContactLink[] = [
   {
     label: "LinkedIn",
     value: "dawn-andrei-pamesa",
-    href: "https://linkedin.com/in/dawn-andrei-pamesa-870689280",
+    href: "https://www.linkedin.com/in/dawn-andrei-pamesa",
   },
-  { label: "Site", value: "andyhub.org", href: "https://andyhub.org" },
 ];
 
 export type TopStat = {
@@ -78,13 +80,15 @@ export type Project = {
   caseStudy?: string;
 };
 
+const dzukaRepo = "https://github.com/asapthugn/dzuka-agri";
+
 export const projects: Project[] = [
   {
     id: "forgeai",
     name: "ForgeAI",
     context: "AMD Developer Cloud Hackathon",
-    href: null,
-    linkLabel: null,
+    href: "https://github.com/Dawngend/forgeai",
+    linkLabel: "GitHub",
     problem:
       "High VRAM overhead and inference latency bottleneck PyTorch models on enterprise GPU clusters.",
     built:
@@ -181,8 +185,8 @@ export const projects: Project[] = [
     id: "dzuka",
     name: "Dzuka Agri",
     context: "lablab.ai Band of Agents — Co-Founder",
-    href: null,
-    linkLabel: null,
+    href: dzukaRepo,
+    linkLabel: "GitHub",
     problem:
       "Smallholder farmers across Africa lack real-time data to prevent crop failure.",
     built:
@@ -208,15 +212,35 @@ export type Role = {
   title: string;
   org: string;
   blurb: string;
+  links?: { label: string; href: string }[];
 };
 
 export const experience: Role[] = [
+  {
+    period: "Dec 2026 — Present",
+    title: "AI and Business Innovation Management Trainee",
+    org: "Snowtee",
+    blurb:
+      "I build products with AI tools, from market research and scoping to prototypes and tests. I set goals and success measures, delegate research, drafting and data extraction to AI tools, and review their output. People approve key decisions. To test niche market opportunities in Southeast Asia, I write down the hypothesis, prediction and stop conditions before each small, low-cost test. I add automation only after the test shows value.",
+  },
   {
     period: "Jul 2026 — Sep 2026",
     title: "Machine Learning Intern",
     org: "FlyRank AI",
     blurb:
-      "Engineered automated ML pipelines to clean, transform, and analyze datasets, streamlining data workflows and powering executive BI dashboards.",
+      "Ranked 30,000 content items across 32 clients by decline risk. Compared a hand rule, logistic regression and a random forest on client-grouped 5-fold splits. A leakage audit found 2 shipped columns that reconstruct the label exactly and showed that a row-level split would overstate top-of-queue precision by 22.7%. The random forest reached precision@1000 of 0.726 against a 0.542 base rate and beat the hand rule (0.558) on all 5 held-out client folds.",
+    links: [
+      { label: "Capstone repo", href: "https://github.com/Dawngend/FlyRank-Machine-Learning-Internship" },
+      { label: "Capstone paper", href: "https://flyrank-ml-capstone.vercel.app" },
+    ],
+  },
+  {
+    period: "Oct 2026 — Nov 2026",
+    title: "Paid Beta Tester, AI Coding Agents",
+    org: "Bottomless (Agent Duel)",
+    blurb:
+      "On a remote contract, I ran competing coding agents side by side on real builds, voted on the better result and wrote feedback. The winning code became 6 open-source projects I own in one public repo. I tested each project before accepting it, with 658 passing automated tests across four of them.",
+    links: [{ label: "Open-source projects", href: "https://github.com/Dawngend/dawn-projects" }],
   },
   {
     period: "2026 — present",
@@ -224,6 +248,7 @@ export const experience: Role[] = [
     org: "Dzuka Agri",
     blurb:
       "Backend architecture, REST API design, and geospatial telemetry ingestion for a multi-agent agricultural diagnostics platform serving smallholder farmers.",
+    links: [{ label: "Dzuka Agri on GitHub", href: dzukaRepo }],
   },
   {
     period: "Aug 2025 — present",
@@ -242,7 +267,7 @@ export type StackGroup = {
 export const stack: StackGroup[] = [
   {
     label: "Languages",
-    items: ["Python 3.11+", "SQL", "PL/SQL", "C++", "Java", "PHP", "JSON"],
+    items: ["Python", "SQL", "PL/SQL", "C++", "Assembly", "Java", "PHP", "HTML/CSS", "JSON"],
   },
   {
     label: "Data & analytics",
@@ -274,7 +299,7 @@ export const stack: StackGroup[] = [
     label: "Backend & cloud",
     items: [
       "FastAPI",
-      "Pydantic v2",
+      "Pydantic",
       "REST / WebSockets",
       "Supabase (PostgreSQL)",
       "SQLite / aiosqlite",
@@ -301,15 +326,27 @@ export type Certification = {
   name: string;
   issuer: string;
   when: string;
+  href?: string;
 };
 
 export const certifications: Certification[] = [
-  { name: "Data Scientist", issuer: "DataCamp", when: "Aug 2026" },
-  { name: "AWS Certified AI Practitioner", issuer: "AWS", when: "2026" },
+  {
+    name: "Data Scientist",
+    issuer: "DataCamp",
+    when: "Aug 2026",
+    href: "https://www.datacamp.com/certificate/DS0027661726575",
+  },
+  {
+    name: "AWS Certified AI Practitioner",
+    issuer: "AWS (via Udacity)",
+    when: "May 2026",
+    href: "https://www.udacity.com/certificate/e/1cab139c-3263-11f1-bfe9-77859ce8afc1",
+  },
   {
     name: "CCNA: Introduction to Networks",
-    issuer: "Cisco",
+    issuer: "Cisco Networking Academy",
     when: "Jul 2026",
+    href: "https://www.credly.com/badges/4f07580a-87d9-4846-a15d-fe5a8b4f756e",
   },
   {
     name: "IT Specialist — Python",

@@ -50,6 +50,22 @@ export default function Experience() {
           <p className="mt-2.5 max-w-2xl text-[0.875rem] leading-relaxed text-muted">
             {role.blurb}
           </p>
+          {role.links && (
+            <ul className="mt-2 flex flex-wrap gap-x-4">
+              {role.links.map(({ label, href }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex min-h-11 items-center gap-1.5 font-mono text-[0.8125rem] text-accent transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </motion.li>
       ))}
     </ol>

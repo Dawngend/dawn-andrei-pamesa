@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { contactLinks, profile } from "@/lib/content";
+import { contactLinks, profile, resumeHref } from "@/lib/content";
 import EmbeddingField from "./EmbeddingField";
 import { Ticks } from "./Frame";
 
@@ -13,6 +13,9 @@ const credentials = [
   "BS CS — Data Science",
   "SM Foundation Scholar",
 ];
+
+const secondaryButton =
+  "tick-host relative inline-flex min-h-11 max-w-full items-center gap-2 border border-line-strong px-5 py-2.5 font-mono text-[0.8125rem] tracking-tight text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export default function Hero() {
   const reduced = useReducedMotion();
@@ -121,10 +124,19 @@ export default function Hero() {
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="tick-host relative inline-flex min-h-11 max-w-full items-center gap-2 border border-line-strong px-5 py-2.5 font-mono text-[0.8125rem] tracking-tight text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className={secondaryButton}
             >
               <Ticks />
               {profile.email}
+            </a>
+            <a
+              href={resumeHref}
+              target="_blank"
+              rel="noreferrer noopener"
+              className={secondaryButton}
+            >
+              <Ticks />
+              Resume
             </a>
           </motion.div>
 
