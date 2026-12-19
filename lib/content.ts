@@ -1,10 +1,11 @@
 export const profile = {
   name: "Dawn Andrei Pamesa",
   title: "AI/ML Engineer | Data Scientist | Backend Systems Architect",
-  description: "Dawn builds and tests AI products at Snowtee and leads backend engineering at Dzuka Agri. Explore her machine learning work and backend systems.",
+  description:
+    "AI/ML engineer, data scientist, and backend systems architect. Selected work, experience, and resume.",
   location: "Quezon City, PH",
   availability: "Open to remote / international",
-  bio: "I work the whole path from raw data to running systems: ML pipelines, GPU-optimized inference, RAG with subject-scoped retrieval, and the async backends that keep them online. I’m a certified DataCamp Data Scientist reading Computer Science (Data Science). I was a machine learning intern at FlyRank AI from July to September 2026. Since December 2026, I’ve worked full-time, remotely, as an AI and Business Innovation Management Trainee at Snowtee. I’m also a co-founder of Dzuka Agri.",
+  bio: "I work the whole path from raw data to running systems: ML pipelines, GPU-optimized inference, RAG with subject-scoped retrieval, and the async backends that keep them online. Certified DataCamp Data Scientist, reading Computer Science (Data Science). Former machine learning intern at FlyRank AI (Jul to Sep 2026). Since December 2026, AI and Business Innovation Management Trainee at Snowtee (remote), and co-founder of Dzuka Agri.",
   email: "andreipamesa20@gmail.com",
 } as const;
 
@@ -221,7 +222,7 @@ export const experience: Role[] = [
     title: "AI and Business Innovation Management Trainee",
     org: "Snowtee",
     blurb:
-      "I build products with AI tools, from market research and scoping to prototypes and tests. I set goals and success measures, delegate research, drafting and data extraction to AI tools, and review their output. People approve key decisions. To test niche market opportunities in Southeast Asia, I write down the hypothesis, prediction and stop conditions before each small, low-cost test. I add automation only after the test shows value.",
+      "Builds products with AI tools, from market research and scoping to prototypes and tests. Sets goals and success measures, delegates research, drafting and data extraction to AI tools, and reviews the output while people approve key decisions. Validates niche market opportunities in Southeast Asia by writing down the hypothesis, prediction and stop conditions before each small, low-cost test, and adds automation only after value is shown.",
   },
   {
     period: "Jul 2026 — Sep 2026",
@@ -239,7 +240,7 @@ export const experience: Role[] = [
     title: "Paid Beta Tester, AI Coding Agents",
     org: "Bottomless (Agent Duel)",
     blurb:
-      "On a remote contract, I ran competing coding agents side by side on real builds, voted on the better result and wrote feedback. The winning code became 6 open-source projects I own in one public repo. I tested each project before accepting it, with 658 passing automated tests across four of them.",
+      "Ran competing coding agents side by side on real builds, voted on the better result and wrote feedback, on a remote contract. The winning code became 6 open-source projects owned by Dawn in one public repo. Each project was tested before acceptance, with 658 passing automated tests across four of them.",
     links: [{ label: "Open-source projects", href: "https://github.com/Dawngend/dawn-projects" }],
   },
   {
