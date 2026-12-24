@@ -80,21 +80,21 @@ export default function Nav({ showBlog }: { showBlog: boolean }) {
       >
         <a
           href={isHome ? "#top" : "/"}
-          className="group flex h-11 min-w-11 shrink-0 items-center gap-2.5 font-mono text-[0.8125rem] tracking-tight text-ink"
+          className="group flex h-11 min-w-0 items-center gap-2.5 font-mono text-[0.8125rem] tracking-tight text-ink"
         >
-          <span className="relative grid h-11 w-11 place-items-center">
+          <span className="relative grid h-11 w-11 shrink-0 place-items-center">
             <span className="relative grid h-8 w-8 place-items-center bg-accent text-[0.8125rem] font-bold text-accent-ink">
               D
               <span className="tick tick-tl !border-accent-ink/60" />
               <span className="tick tick-br !border-accent-ink/60" />
             </span>
           </span>
-          <span className="hidden font-semibold sm:inline">
+          <span className="truncate font-semibold">
             Dawn Andrei Pamesa
           </span>
         </a>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1.5 max-md:shrink-0 sm:gap-2">
           <ul className="hidden items-center gap-0.5 md:flex">
             {links.map(({ id, label, href, isActive }) => (
               <li key={id}>

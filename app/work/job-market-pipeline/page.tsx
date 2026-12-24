@@ -3,10 +3,10 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Section from "@/components/Section";
 import { Ticks } from "@/components/Frame";
-import { jobMarketCaseStudy as cs } from "@/lib/content";
+import { jobMarketCaseStudy as cs, profile } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: `${cs.title} — case study`,
+  title: `${cs.title} — case study | ${profile.name}`,
   description: cs.summary,
 };
 

@@ -6,6 +6,8 @@ const title = `${profile.name} | ${profile.title}`;
 const description = profile.description;
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dawn-andrei-pamesa.vercel.app"),
+  alternates: { canonical: "/" },
   title,
   description,
   applicationName: profile.name,
@@ -23,13 +25,14 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
+    url: "/",
     title,
     description,
     siteName: profile.name,
     locale: "en_US",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title,
     description,
   },

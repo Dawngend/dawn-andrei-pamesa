@@ -47,9 +47,7 @@ export default function Hero() {
             <span className="h-3 w-px bg-line" aria-hidden="true" />
             <span className="inline-flex items-center gap-1.5 font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-accent">
               <span className="relative flex h-1.5 w-1.5">
-                {!reduced && (
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
-                )}
+                <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-70 motion-safe:animate-ping" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
               </span>
               {profile.availability}

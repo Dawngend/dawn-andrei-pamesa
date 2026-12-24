@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { getPosts } from "@/lib/blog";
 import PostList from "./post-list";
 
-export const metadata: Metadata = {
-  title: "Notes from the work | Dawn Andrei Pamesa",
-  description: "Notes on machine learning, data, and the systems behind the work.",
-};
+export function generateMetadata(): Metadata {
+  return {
+    title: "Notes from the work | Dawn Andrei Pamesa",
+    description: "Notes on machine learning, data, and the systems behind the work.",
+    robots: { index: getPosts().some(({ draft }) => !draft), follow: true },
+  };
+}
 
 export default function BlogPage() {
   const posts = getPosts().map(({ slug, title, date, dateLabel, excerpt, tags, minutes }) => ({
