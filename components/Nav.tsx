@@ -2,10 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { resumeHref, sections } from "@/lib/content";
 import ThemeToggle from "./ThemeToggle";
 
-export default function Nav() {
+const sectionsWithBlog = [...sections, { id: "blog", label: "Blog" }] as const;
+
+export default function Nav({ showBlog }: { showBlog: boolean }) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDetailsElement>(null);
@@ -30,6 +35,7 @@ export default function Nav() {
 
   // Section spy — the last heading whose top has crossed the nav line wins.
   useEffect(() => {
+    if (!isHome) return;
     const ids = sections.map((s) => s.id);
 
     const spy = () => {
@@ -50,7 +56,15 @@ export default function Nav() {
       window.removeEventListener("scroll", spy);
       window.removeEventListener("resize", spy);
     };
-  }, []);
+  }, [isHome]);
+
+  const current = isHome ? active : "blog";
+  const links = (showBlog ? sectionsWithBlog : sections).map(({ id, label }) => ({
+    id,
+    label,
+    href: id === "blog" ? "/blog" : `${isHome ? "" : "/"}#${id}`,
+    isActive: id === current,
+  }));
 
   return (
     <header
@@ -65,7 +79,7 @@ export default function Nav() {
         className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
       >
         <a
-          href="#top"
+          href={isHome ? "#top" : "/"}
           className="group flex h-11 min-w-11 shrink-0 items-center gap-2.5 font-mono text-[0.8125rem] tracking-tight text-ink"
         >
           <span className="relative grid h-11 w-11 place-items-center">
@@ -82,35 +96,32 @@ export default function Nav() {
 
         <div className="flex items-center gap-1.5 sm:gap-2">
           <ul className="hidden items-center gap-0.5 md:flex">
-            {sections.map((s) => {
-              const isActive = active === s.id;
-              return (
-                <li key={s.id}>
-                  <a
-                    href={`#${s.id}`}
-                    aria-current={isActive ? "true" : undefined}
-                    className={`relative block px-3 py-1.5 font-mono text-[0.75rem] uppercase tracking-[0.12em] transition-colors ${
-                      isActive
-                        ? "text-accent"
-                        : "text-faint hover:text-ink"
-                    }`}
-                  >
-                    {s.label}
-                    {isActive ? (
-                      <motion.span
-                        layoutId="nav-underline"
-                        className="absolute inset-x-2 -bottom-0.5 h-px bg-accent"
-                        transition={{
-                          type: "spring",
-                          stiffness: 400,
-                          damping: 34,
-                        }}
-                      />
-                    ) : null}
-                  </a>
-                </li>
-              );
-            })}
+            {links.map(({ id, label, href, isActive }) => (
+              <li key={id}>
+                <a
+                  href={href}
+                  aria-current={isActive ? (pathname === href ? "page" : "location") : undefined}
+                  className={`relative block px-3 py-1.5 font-mono text-[0.75rem] uppercase tracking-[0.12em] transition-colors ${
+                    isActive
+                      ? "text-accent"
+                      : "text-faint hover:text-ink"
+                  }`}
+                >
+                  {label}
+                  {isActive ? (
+                    <motion.span
+                      layoutId="nav-underline"
+                      className="absolute inset-x-2 -bottom-0.5 h-px bg-accent"
+                      transition={{
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 34,
+                      }}
+                    />
+                  ) : null}
+                </a>
+              </li>
+            ))}
             <li>
               <a
                 href={resumeHref}
@@ -130,23 +141,20 @@ export default function Nav() {
             </summary>
             <div className="absolute inset-x-0 top-full border-y border-line bg-bg px-5 py-2">
               <ul>
-                {sections.map((s) => {
-                  const isActive = active === s.id;
-                  return (
-                    <li key={s.id}>
-                      <a
-                        href={`#${s.id}`}
-                        aria-current={isActive ? "true" : undefined}
-                        onClick={closeMenu}
-                        className={`flex min-h-11 items-center font-mono text-[0.875rem] uppercase tracking-[0.08em] ${
-                          isActive ? "text-accent" : "text-ink"
-                        }`}
-                      >
-                        {s.label}
-                      </a>
-                    </li>
-                  );
-                })}
+                {links.map(({ id, label, href, isActive }) => (
+                  <li key={id}>
+                    <a
+                      href={href}
+                      aria-current={isActive ? (pathname === href ? "page" : "location") : undefined}
+                      onClick={closeMenu}
+                      className={`flex min-h-11 items-center font-mono text-[0.875rem] uppercase tracking-[0.08em] ${
+                        isActive ? "text-accent" : "text-ink"
+                      }`}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
                 <li>
                   <a
                     href={resumeHref}

@@ -10,6 +10,7 @@ import Credentials from "@/components/Credentials";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import { Ticks } from "@/components/Frame";
+import { getPosts } from "@/lib/blog";
 
 export default function Home() {
   return (
@@ -21,7 +22,7 @@ export default function Home() {
         Skip to content
       </a>
 
-      <Nav />
+      <Nav showBlog={getPosts().some(({ draft }) => !draft)} />
 
       <main>
         <Hero />
