@@ -111,6 +111,7 @@ export const projects: Project[] = [
     impact: "95%+ cut in ingestion and retrieval latency, 24/7 availability.",
     tags: ["ChromaDB", "RAG", "GCP", "Cloudflare Tunnels"],
     diagram: "rag-pipeline",
+    caseStudy: "/work/andyhub",
   },
   {
     id: "job-pipeline",
