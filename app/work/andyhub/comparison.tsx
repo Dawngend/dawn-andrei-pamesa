@@ -60,7 +60,7 @@ export default function Comparison({ reviewerNote }: { reviewerNote: ReactNode }
             Show After
           </button>
           <p id="andyhub-compare-help" className="w-full text-sm leading-relaxed text-muted sm:order-first sm:w-auto sm:flex-1">
-            Drag the divider or use the buttons to read either state in full.
+            Drag the handle below the comparison, or use the buttons to read either state in full.
           </p>
         </div>
       </div>
