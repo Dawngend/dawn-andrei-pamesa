@@ -50,7 +50,7 @@ export default function Home() {
           id="impact"
           index="02"
           title="Measured impact"
-          lead="Numbers reported per project, on the scale they were actually measured on. The throughput figure is a multiplier, so it is plotted separately rather than flattened onto the percentage axis."
+          lead="My FlyRank internship capstone: of the 1,000 pages a method puts first, how many are really losing search traffic? Averages over five splits, always on clients the model never saw. Picking at random already finds 54.2%, so that is the number to beat."
         >
           <div className="tick-host relative border border-line bg-surface p-5 sm:p-7">
             <Ticks />

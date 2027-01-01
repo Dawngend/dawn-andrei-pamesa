@@ -40,7 +40,7 @@ export type TopStat = {
 
 export const topStats: TopStat[] = [
   { value: 50, suffix: "/166", caption: "Agent runs merged by Andy Router; the rest stopped for a human or failed" },
-  { value: 30, suffix: "k", caption: "Pages ranked by decline risk across 32 clients, FlyRank capstone" },
+  { value: 30, suffix: "k", caption: "Pages from 32 clients ranked by likely traffic loss, FlyRank capstone" },
   { value: 120, suffix: "", caption: "Walk-forward windows; no Andy Trader strategy beat the base rate" },
   { value: 10, suffix: "k+", caption: "Job postings kept in the job-market dataset" },
 ];
@@ -51,20 +51,13 @@ export type ImpactBar = {
   value: number;
 };
 
-/** Percentage-scale metrics — share a single 0-100% axis. */
+/** FlyRank capstone: precision in the top 1,000, from the table in its README. */
 export const impactBars: ImpactBar[] = [
-  { project: "ForgeAI", metric: "VRAM reduction", value: 60 },
-  { project: "Andy's Hub", metric: "retrieval latency cut", value: 95 },
-  { project: "Sophy", metric: "structurally valid output", value: 100 },
+  { project: "Random pages", metric: "the base rate", value: 54.2 },
+  { project: "Hand rule", metric: "no model", value: 55.8 },
+  { project: "Logistic regression", metric: "simple model", value: 71.0 },
+  { project: "Random forest", metric: "best model, by a small margin", value: 72.6 },
 ];
-
-/** Off-scale metric — a multiplier, deliberately kept off the percent axis. */
-export const impactMultiplier = {
-  project: "ForgeAI",
-  metric: "QPS throughput vs. baseline",
-  value: 2.0,
-  unit: "×",
-} as const;
 
 export type Project = {
   id: string;
@@ -95,7 +88,7 @@ export const projects: Project[] = [
     built:
       "A 7-phase model compression platform (knowledge distillation, pruning, INT8/FP8 quantization) tuned for AMD Instinct MI300X via ROCm, with an Optuna-powered Pareto frontier engine and an async FastAPI/aiosqlite/WebSockets backend for live benchmarking.",
     impact:
-      "60%+ VRAM reduction, 2× QPS throughput for high-concurrency production deployments.",
+      "A team prototype that runs the whole path from a PyTorch model to a benchmarked, compressed one. No speed or memory results are published yet.",
     tags: ["PyTorch", "ROCm", "Optuna", "FastAPI", "WebSockets"],
   },
   {
@@ -108,7 +101,7 @@ export const projects: Project[] = [
       "Large document collections cause retrieval latency and cross-subject context contamination in RAG systems.",
     built:
       "A stateful AI study reviewer with automated subject classification and subject-scoped vector isolation in ChromaDB, plus a hybrid text/OCR ingestion layer on GCP VMs behind Cloudflare Tunnels.",
-    impact: "95%+ cut in ingestion and retrieval latency, 24/7 availability.",
+    impact: "Live at andyhub.org with more than 30 decks, in four containers on one small Google Cloud server.",
     tags: ["ChromaDB", "RAG", "GCP", "Cloudflare Tunnels"],
     diagram: "rag-pipeline",
     caseStudy: "/work/andyhub",
@@ -167,7 +160,7 @@ export const projects: Project[] = [
       "Low-connectivity learners hit network drops, and single-model RAG tools hallucinate structurally.",
     built:
       "A stateful RAG study engine with dual-API orchestration (Groq/Llama 3.3 for generation, NVIDIA NIM/Qwen 2.5 for JSON validation), plus a hybrid OCR fallback with disk caching for offline resilience.",
-    impact: "100% structurally validated learning content, sub-second reprocessing.",
+    impact: "A second model checks the format of the generated cards, and cached results keep it usable when the network drops.",
     tags: ["Groq/Llama 3.3", "NVIDIA NIM", "ChromaDB", "OCR"],
   },
   {
@@ -180,7 +173,7 @@ export const projects: Project[] = [
       "Cross-agency government identity databases carry fraud risk and mismatches under legacy query-loop designs.",
     built:
       "A PII-secure integration platform replacing query loops with a tamper-evident blockchain verification layer, national digital-ID checks with device binding, and strict AAA security logging under CADENA Act compliance.",
-    impact: "Eliminated cross-agency identity mismatches, zero-PII-leakage design.",
+    impact: "A working team prototype for the eGovPH superapp, built during the hackathon.",
     tags: ["Blockchain", "AAA logging", "PII security"],
   },
   {
@@ -230,10 +223,10 @@ export const experience: Role[] = [
     title: "Machine Learning Intern",
     org: "FlyRank AI",
     blurb:
-      "Ranked 30,000 content items across 32 clients by decline risk. Compared a hand rule, logistic regression and a random forest on client-grouped 5-fold splits. A leakage audit found 2 shipped columns that reconstruct the label exactly and showed that a row-level split would overstate top-of-queue precision by 22.7%. The random forest reached precision@1000 of 0.726 against a 0.542 base rate and beat the hand rule (0.558) on all 5 held-out client folds.",
+      "Ranked 30,000 pages from 32 clients by how likely they are to be losing search traffic. Compared a hand rule, logistic regression and a random forest on client-grouped 5-fold splits. A leakage audit found 2 shipped columns that reconstruct the label exactly. The random forest reached precision@1000 of 0.726 against a 0.542 base rate and beat the hand rule (0.558) on all 5 held-out client folds. Without the features from the same 90 days as the label it falls to 0.604, so it finds pages already in decline and is not proof of a forecast.",
     links: [
       { label: "Capstone repo", href: "https://github.com/Dawngend/FlyRank-Machine-Learning-Internship" },
-      { label: "Capstone paper", href: "https://flyrank-ml-capstone.vercel.app" },
+      { label: "Capstone paper", href: "https://dawngend.github.io/FlyRank-Machine-Learning-Internship/" },
     ],
   },
   {

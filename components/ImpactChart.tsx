@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { impactBars, impactMultiplier } from "@/lib/content";
+import { impactBars } from "@/lib/content";
 import CountUp from "./CountUp";
 
 const GRIDLINES = [25, 50, 75];
@@ -114,9 +114,8 @@ export default function ImpactChart() {
 
   return (
     <div ref={ref}>
-      {/* Percent-scale metrics ------------------------------------- */}
       <div className="flex items-baseline justify-between gap-4">
-        <span className="label">Fig. 02 — reported per project</span>
+        <span className="label">Fig. 02 — pages really losing traffic, in the top 1,000</span>
         <span className="font-mono text-[0.8125rem] text-faint">
           scale: 0–100%
         </span>
@@ -140,6 +139,7 @@ export default function ImpactChart() {
             <p className="justify-self-end font-mono text-[1.0625rem] tabular-nums text-accent sm:order-3 sm:justify-self-end">
               <CountUp
                 to={bar.value}
+                decimals={1}
                 duration={0.9}
                 delay={0.12 + i * 0.1}
               />
@@ -153,7 +153,6 @@ export default function ImpactChart() {
         ))}
       </ul>
 
-      {/* Shared axis ------------------------------------------------ */}
       <div className="mt-3 sm:grid sm:grid-cols-[minmax(9.5rem,14rem)_1fr_4.25rem] sm:gap-x-4">
         <span className="hidden sm:block" />
         <div className="flex justify-between font-mono text-[0.8125rem] text-faint">
@@ -162,94 +161,6 @@ export default function ImpactChart() {
           ))}
         </div>
         <span className="hidden sm:block" />
-      </div>
-
-      {/* Off-scale metric ------------------------------------------- */}
-      <div className="mt-8 border-t border-line pt-6">
-        <div className="flex items-baseline justify-between gap-4">
-          <span className="label">Fig. 03 — separate scale</span>
-          <span className="font-mono text-[0.8125rem] text-faint">
-            multiplier, not a percentage
-          </span>
-        </div>
-
-        <div className="mt-4 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
-          <div>
-            <p className="font-mono text-[0.8125rem] text-ink">
-              {impactMultiplier.project}
-            </p>
-            <p className="mt-0.5 text-[0.75rem] text-faint">
-              {impactMultiplier.metric}
-            </p>
-
-            <div className="mt-3 space-y-2">
-              {[
-                { name: "baseline", v: 1 },
-                { name: "compressed", v: impactMultiplier.value },
-              ].map((row, i) => (
-                <div
-                  key={row.name}
-                  className="grid grid-cols-[5.5rem_1fr_2.75rem] items-center gap-3"
-                >
-                  <span className="font-mono text-[0.8125rem] uppercase tracking-[0.1em] text-faint">
-                    {row.name}
-                  </span>
-                  <div className="h-4">
-                    <svg
-                      viewBox="0 0 100 8"
-                      preserveAspectRatio="none"
-                      className="h-4 w-full"
-                      aria-hidden="true"
-                    >
-                      <line
-                        x1="50"
-                        y1="0"
-                        x2="50"
-                        y2="8"
-                        stroke="var(--line)"
-                        strokeWidth="1"
-                        strokeDasharray="2 3"
-                        vectorEffect="non-scaling-stroke"
-                      />
-                      <motion.rect
-                        x="0"
-                        y="0"
-                        height="8"
-                        fill={
-                          i === 0 ? "var(--line-strong)" : "var(--accent)"
-                        }
-                        style={{ transformOrigin: "left" }}
-                        initial={{ width: (row.v / 2.5) * 100, scaleX: 0.85 }}
-                        animate={{
-                          width: (row.v / 2.5) * 100,
-                          scaleX: inView ? 1 : 0.85,
-                        }}
-                        transition={{
-                          duration: 0.8,
-                          delay: 0.45 + i * 0.12,
-                          ease: [0.16, 1, 0.3, 1],
-                        }}
-                      />
-                    </svg>
-                  </div>
-                  <span className="text-right font-mono text-[0.8125rem] tabular-nums text-ink">
-                    {row.v.toFixed(1)}×
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <p className="relative shrink-0 border border-line bg-surface-2 px-6 py-4 text-center">
-            <span className="tick tick-tl" />
-            <span className="tick tick-br" />
-            <span className="block font-mono text-[2.25rem] leading-none tabular-nums text-accent">
-              <CountUp to={impactMultiplier.value} decimals={1} delay={0.45} />
-              {impactMultiplier.unit}
-            </span>
-            <span className="label mt-2 block">QPS throughput</span>
-          </p>
-        </div>
       </div>
     </div>
   );
