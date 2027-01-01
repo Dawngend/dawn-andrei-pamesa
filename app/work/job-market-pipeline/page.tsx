@@ -13,8 +13,9 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { url: path, title, description, type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  // A page's own openGraph replaces the one in the layout, so the image has to be named again.
+  openGraph: { url: path, title, description, type: "website", images: "/opengraph-image" },
+  twitter: { card: "summary_large_image", title, description, images: "/opengraph-image" },
 };
 
 function ArrowLeft() {

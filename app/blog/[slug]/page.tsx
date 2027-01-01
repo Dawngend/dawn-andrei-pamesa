@@ -32,8 +32,9 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     title: `${title} | Dawn Andrei Pamesa`,
     description,
     alternates,
-    openGraph: { url: alternates.canonical, title, description, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    // A page's own openGraph replaces the one in the layout, so the image has to be named again.
+    openGraph: { url: alternates.canonical, title, description, type: "website", images: "/opengraph-image" },
+    twitter: { card: "summary_large_image", title, description, images: "/opengraph-image" },
   };
 }
 
