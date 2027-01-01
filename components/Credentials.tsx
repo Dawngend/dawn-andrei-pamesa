@@ -45,7 +45,11 @@ export default function Credentials() {
                   >
                     {c.name}
                   </a>
-                ) : c.name}
+                ) : (
+                  <span className="inline-flex min-h-11 items-center">
+                    {c.name}
+                  </span>
+                )}
               </span>
               <span className="flex items-baseline gap-2 font-mono text-[0.75rem] text-faint">
                 <span>{c.issuer}</span>
