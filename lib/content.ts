@@ -39,10 +39,10 @@ export type TopStat = {
 };
 
 export const topStats: TopStat[] = [
-  { value: 60, suffix: "%+", caption: "VRAM cut, AMD MI300X pipeline" },
-  { value: 95, suffix: "%+", caption: "Retrieval latency reduction" },
-  { value: 100, suffix: "%", caption: "Structurally validated deck output" },
-  { value: 24, suffix: "/7", caption: "Andy's Hub production availability" },
+  { value: 50, suffix: "/166", caption: "Agent runs merged by Andy Router; the rest stopped for a human or failed" },
+  { value: 30, suffix: "k", caption: "Pages ranked by decline risk across 32 clients, FlyRank capstone" },
+  { value: 120, suffix: "", caption: "Walk-forward windows; no Andy Trader strategy beat the base rate" },
+  { value: 10, suffix: "k+", caption: "Job postings kept in the job-market dataset" },
 ];
 
 export type ImpactBar = {
