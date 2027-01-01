@@ -340,9 +340,8 @@ export const certifications: Certification[] = [
   },
   {
     name: "AWS Certified AI Practitioner",
-    issuer: "AWS (via Udacity)",
+    issuer: "Amazon Web Services",
     when: "May 2026",
-    href: "https://www.udacity.com/certificate/e/1cab139c-3263-11f1-bfe9-77859ce8afc1",
   },
   {
     name: "CCNA: Introduction to Networks",
