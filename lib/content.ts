@@ -54,7 +54,7 @@ export type ImpactBar = {
 /** FlyRank capstone: precision in the top 1,000, from the table in its README. */
 export const impactBars: ImpactBar[] = [
   { project: "Random pages", metric: "the base rate", value: 54.2 },
-  { project: "Hand rule", metric: "no model", value: 55.8 },
+  { project: "Hand rule", metric: "no model", value: 58.6 },
   { project: "Logistic regression", metric: "simple model", value: 71.0 },
   { project: "Random forest", metric: "best model, by a small margin", value: 72.6 },
 ];
@@ -223,7 +223,7 @@ export const experience: Role[] = [
     title: "Machine Learning Intern",
     org: "FlyRank AI",
     blurb:
-      "Ranked 30,000 pages from 32 clients by how likely they are to be losing search traffic. Compared a hand rule, logistic regression and a random forest on client-grouped 5-fold splits. A leakage audit found 2 shipped columns that reconstruct the label exactly. The random forest reached precision@1000 of 0.726 against a 0.542 base rate and beat the hand rule (0.558) on all 5 held-out client folds. Without the features from the same 90 days as the label it falls to 0.604, so it finds pages already in decline and is not proof of a forecast.",
+      "Ranked 30,000 pages from 32 clients by how likely they are to be losing search traffic. Compared a hand rule, logistic regression and a random forest on client-grouped 5-fold splits. A leakage audit found 2 shipped columns that reconstruct the label exactly. The random forest reached precision@1000 of 0.726 against a 0.542 base rate and beat the hand rule (0.586) on all 5 held-out client folds. Without the features from the same 90 days as the label it falls to 0.604, so it finds pages already in decline and is not proof of a forecast.",
     links: [
       { label: "Capstone repo", href: "https://github.com/Dawngend/FlyRank-Machine-Learning-Internship" },
       { label: "Capstone paper", href: "https://dawngend.github.io/FlyRank-Machine-Learning-Internship/" },
