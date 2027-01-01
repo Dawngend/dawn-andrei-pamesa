@@ -26,9 +26,14 @@ async function getPost(params: PageProps<"/blog/[slug]">["params"]) {
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const post = await getPost(params);
+  const { title, excerpt: description } = post;
+  const alternates = { canonical: `/blog/${post.slug}` };
   return {
-    title: `${post.title} | Dawn Andrei Pamesa`,
-    description: post.excerpt,
+    title: `${title} | Dawn Andrei Pamesa`,
+    description,
+    alternates,
+    openGraph: { url: alternates.canonical, title, description, type: "website" },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 

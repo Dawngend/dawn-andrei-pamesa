@@ -5,9 +5,16 @@ import Section from "@/components/Section";
 import { Ticks } from "@/components/Frame";
 import { jobMarketCaseStudy as cs, profile } from "@/lib/content";
 
+const path = "/work/job-market-pipeline";
+const title = `${cs.title} — case study | ${profile.name}`;
+const description = cs.summary;
+
 export const metadata: Metadata = {
-  title: `${cs.title} — case study | ${profile.name}`,
-  description: cs.summary,
+  title,
+  description,
+  alternates: { canonical: path },
+  openGraph: { url: path, title, description, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 function ArrowLeft() {
